@@ -1,7 +1,7 @@
 
 const API_URL =
-    // "https://mental-health-score-1-ip6o.onrender.com/predict";
-    "http://127.0.0.1:8000/predict";
+    "https://mental-health-score-2-xjyx.onrender.com";
+    // "http://127.0.0.1:8000/predict";
 
 const form = document.getElementById("predictionForm");
 
