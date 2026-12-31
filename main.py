@@ -15,22 +15,17 @@ model = joblib.load('model/Mental_Health_Model.pkl')
 
 app = FastAPI()
 
-# Connect frontend static files
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
-# CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["*"],  # Replace with frontend URL after deployment
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]
 )
 
-# Display frontend
 @app.get("/")
 def greet():
-    return FileResponse("static/index.html")
-
+    return {"message": "Mental Health Prediction API is running!"}
 
 @app.post('/predict',response_model = PredictionResponse)
 def predict(data : User_input):

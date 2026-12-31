@@ -1,4 +1,8 @@
 
+const API_URL =
+    // "https://mental-health-score-1-ip6o.onrender.com/predict";
+    "http://127.0.0.1:8000/predict";
+
 const form = document.getElementById("predictionForm");
 
 const predictBtn = document.getElementById("predictBtn");
@@ -30,14 +34,11 @@ function updateGauge(value) {
 
     const percentage = score / 10;
 
-    // Display score
     scoreElement.textContent = score.toFixed(1);
 
-    // Gauge animation
     gaugeProgress.style.strokeDashoffset =
         gaugeLength * (1 - percentage);
 
-    // Indicator position
     const angle = Math.PI * (1 - percentage);
 
     const x = 120 + 95 * Math.cos(angle);
@@ -46,27 +47,25 @@ function updateGauge(value) {
     gaugeDot.setAttribute("cx", x);
     gaugeDot.setAttribute("cy", y);
 
-    // Score color
     let scoreColor;
 
     if (score <= 2) {
-        scoreColor = "#E53935";       // Red
+        scoreColor = "#E53935";
     }
     else if (score <= 4) {
-        scoreColor = "#FF8C32";       // Orange
+        scoreColor = "#FF8C32";
     }
     else if (score <= 6) {
-        scoreColor = "#F5D547";       // Yellow
+        scoreColor = "#F5D547";
     }
     else if (score <= 8) {
-        scoreColor = "#76B947";       // Light green
+        scoreColor = "#76B947";
     }
     else {
-        scoreColor = "#16834A";       // Dark green
+        scoreColor = "#16834A";
     }
 
     scoreElement.style.color = scoreColor;
-
 }
 
 // FORM SUBMISSION
@@ -93,7 +92,7 @@ form.addEventListener("submit", async function(event) {
 
     const formData = new FormData(form);
 
-    // Convert input values
+    // Collect form data
     const data = {
 
         Age: Number(formData.get("Age")),
@@ -129,23 +128,28 @@ form.addEventListener("submit", async function(event) {
 
     try {
 
-        // Validate decimal fields
-        const decimalFields = [
+        // Validate numeric fields
+        const numericFields = [
+            "Age",
             "Avg_Daily_Usage_Hours",
+            "Daily_Unlocks",
             "Study_Hours",
-            "Physical_Activity_Hours"
+            "Physical_Activity_Hours",
+            "Sleep_Hours_Per_Night"
         ];
 
-        for (const field of decimalFields) {
+        for (const field of numericFields) {
 
             if (!Number.isFinite(data[field])) {
-                throw new Error(field + " must be a valid number.");
+                throw new Error(
+                    field + " must be a valid number."
+                );
             }
 
         }
 
-        // Send data to FastAPI
-        const response = await fetch("/predict", {
+        // Send request to deployed FastAPI backend
+        const response = await fetch(API_URL, {
 
             method: "POST",
 
@@ -159,7 +163,7 @@ form.addEventListener("submit", async function(event) {
 
         const responseData = await response.json();
 
-        // Handle API error
+        // Check API response
         if (!response.ok) {
 
             throw new Error(
@@ -175,19 +179,24 @@ form.addEventListener("submit", async function(event) {
             Number(responseData.predicted_mental_health);
 
         if (!Number.isFinite(prediction)) {
-            throw new Error("Invalid prediction received from model.");
+
+            throw new Error(
+                "Invalid prediction received from model."
+            );
+
         }
 
         if (prediction < 0 || prediction > 10) {
+
             throw new Error(
                 "Prediction is outside the 0–10 score range."
             );
+
         }
 
-        // Update gauge
+        // Update score gauge
         updateGauge(prediction);
 
-        // Update dashboard
         analysisStatus.classList.add("hidden");
 
         resultDescription.textContent =
@@ -201,6 +210,8 @@ form.addEventListener("submit", async function(event) {
     }
 
     catch(error) {
+
+        console.error("Prediction Error:", error);
 
         analysisStatus.classList.remove("hidden");
 
@@ -246,6 +257,11 @@ resetBtn.addEventListener("click", function() {
         "Waiting for your lifestyle information.";
 
     resultMessage.classList.add("hidden");
+
+    predictBtn.disabled = false;
+
+    predictBtn.innerHTML =
+        'Read my signal <span>→</span>';
 
     window.scrollTo({
         top: 0,
