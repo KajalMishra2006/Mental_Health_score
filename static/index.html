@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mind & Balance | Mental Wellness</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- LEFT PANEL -->
+    <main class="form-panel">
+
+        <header class="main-header">
+
+            <div class="brand">
+                <span class="brand-icon">M</span>
+                <span>MIND & BALANCE</span>
+            </div>
+
+            <p class="eyebrow">YOUR PERSONAL WELLNESS INSIGHT</p>
+
+            <h1>Understand your <em>digital life.</em></h1>
+
+            <p class="intro">
+                Discover how your digital habits and everyday
+                lifestyle relate to your mental well-being.
+            </p>
+
+        </header>
+
+        <form id="predictionForm">
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <h2>About You</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Age</label>
+                        <input type="number" name="Age"
+                               min="2" max="149"
+                               placeholder="e.g. 21" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Gender</label>
+                        <select name="Gender" required>
+                            <option value="">Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Country</label>
+                        <input type="text" name="country"
+                               placeholder="e.g. India" required>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- DIGITAL HABITS -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <h2>Academic & Digital Habits</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Academic Level</label>
+                        <select name="Academic_Level" required>
+                            <option value="">Select</option>
+                            <option>High School</option>
+                            <option>Undergraduate</option>
+                            <option>Graduate</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Most Used Platform</label>
+                        <select name="Most_Used_Platform" required>
+                            <option value="">Select</option>
+                            <option>Instagram</option>
+                            <option>TikTok</option>
+                            <option>Facebook</option>
+                            <option>LinkedIn</option>
+                            <option>YouTube</option>
+                            <option>Twitter</option>
+                            <option>Snapchat</option>
+                            <option>WhatsApp</option>
+                            <option>LINE</option>
+                            <option>VKontakte</option>
+                            <option>KakaoTalk</option>
+                            <option>WeChat</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Primary Purpose</label>
+                        <select name="Purpose_Of_Use" required>
+                            <option value="">Select</option>
+                            <option>Entertainment</option>
+                            <option>Education</option>
+                            <option>Networking</option>
+                            <option>News</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Avg. Daily Screen Time</label>
+
+                        <div class="input-unit">
+                            <input type="number"
+                                   name="Avg_Daily_Usage_Hours"
+                                   min="0.01"
+                                   max="23.99"
+                                   step="any"
+                                   placeholder="e.g. 4.25"
+                                   required>
+                            <span>hrs</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Daily Phone Unlocks</label>
+                        <input type="number"
+                               name="Daily_Unlocks"
+                               min="0"
+                               step="1"
+                               placeholder="e.g. 60"
+                               required>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- LIFESTYLE -->
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <h2>Lifestyle & Stress</h2>
+                </div>
+
+                <div class="form-grid three-columns">
+
+                    <div class="field">
+                        <label>Study Hours / Day</label>
+
+                        <div class="input-unit">
+                            <input type="number"
+                                   name="Study_Hours"
+                                   min="0"
+                                   max="24"
+                                   step="any"
+                                   placeholder="e.g. 3.91"
+                                   required>
+                            <span>hrs</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Physical Activity / Day</label>
+
+                        <div class="input-unit">
+                            <input type="number"
+                                   name="Physical_Activity_Hours"
+                                   min="0"
+                                   max="24"
+                                   step="any"
+                                   placeholder="e.g. 1.50"
+                                   required>
+                            <span>hrs</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Sleep / Night</label>
+
+                        <div class="input-unit">
+                            <input type="number"
+                                   name="Sleep_Hours_Per_Night"
+                                   min="0"
+                                   max="24"
+                                   step="any"
+                                   placeholder="e.g. 7.5"
+                                   required>
+                            <span>hrs</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="field stress-field">
+
+                    <label>Perceived Stress Level</label>
+
+                    <div class="stress-options">
+
+                        <label>
+                            <input type="radio" name="Stress_Level"
+                                   value="Low" required>
+                            <span>Low</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="Stress_Level"
+                                   value="Medium">
+                            <span>Medium</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="Stress_Level"
+                                   value="High">
+                            <span>High</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="Stress_Level"
+                                   value="Very High">
+                            <span>Very High</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <button type="submit" class="predict-button" id="predictBtn">
+                Read my signal <span>→</span>
+            </button>
+
+            <p class="form-footnote">
+                Your information is used to generate this prediction.
+            </p>
+
+        </form>
+
+    </main>
+
+    <!-- RIGHT RESULT PANEL -->
+    <aside class="result-panel">
+
+        <div class="panel-top">
+            <span class="live-dot"></span>
+            WELLNESS ANALYSIS
+        </div>
+
+        <div class="result-content">
+
+            <p class="result-eyebrow">YOUR PERSONAL INSIGHT</p>
+
+            <h2>Your score will<br>appear <em>here.</em></h2>
+
+            <p class="result-description" id="resultDescription">
+                Fill in the form and submit to generate
+                a predicted mental health score from 0–10.
+            </p>
+
+            <!-- SCORE GAUGE -->
+            <div class="gauge">
+
+                <svg viewBox="0 0 240 145" class="gauge-svg">
+
+                    <defs>
+                        <linearGradient id="scoreGradient"
+                                        x1="0%" y1="0%"
+                                        x2="100%" y2="0%">
+
+                            <stop offset="0%" stop-color="#E53935"/>
+                            <stop offset="30%" stop-color="#FF8C32"/>
+                            <stop offset="60%" stop-color="#F5D547"/>
+                            <stop offset="100%" stop-color="#16834A"/>
+
+                        </linearGradient>
+                    </defs>
+
+                    <path class="gauge-track"
+                          d="M 25 125 A 95 95 0 0 1 215 125"
+                          fill="none"
+                          stroke-width="13"
+                          stroke-linecap="round"/>
+
+                    <path id="gaugeProgress"
+                          d="M 25 125 A 95 95 0 0 1 215 125"
+                          fill="none"
+                          stroke="url(#scoreGradient)"
+                          stroke-width="13"
+                          stroke-linecap="round"
+                          stroke-dasharray="298.45"
+                          stroke-dashoffset="298.45"/>
+
+                    <circle id="gaugeDot"
+                            cx="25" cy="125" r="6"
+                            fill="#FFFFFF"
+                            stroke="#103E32"
+                            stroke-width="2"/>
+
+                </svg>
+
+                <div class="score-display">
+                    <span id="score">0.0</span>
+                    <small>/ 10</small>
+                </div>
+
+            </div>
+
+            <!-- STATUS -->
+            <div class="analysis-status" id="analysisStatus">
+
+                <div class="loading-circle"></div>
+
+                <h3>Reading the signal...</h3>
+
+                <p>Waiting for your lifestyle information.</p>
+
+            </div>
+
+            <!-- RESULT MESSAGE -->
+            <div class="result-message hidden" id="resultMessage">
+
+                <span class="message-line"></span>
+
+                <p id="resultText"></p>
+
+            </div>
+
+            <button type="button" class="reset-button" id="resetBtn">
+                Run another read <span>↻</span>
+            </button>
+
+        </div>
+
+        <div class="panel-footer">
+            <span>MINDFULNESS · BALANCE · WELL-BEING</span>
+            <p>Small habits. Meaningful insights.</p>
+        </div>
+
+    </aside>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
